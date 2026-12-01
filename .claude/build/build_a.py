@@ -818,12 +818,11 @@ HOME = head(HOME_TITLE, HOME_DESC, SITE, 'img/ona-fachada-atardecer-og.jpg', hom
         <a href="diseno-estrategico.html" class="link">Ver diseño para negocios →</a>
       </article>
       <article class="route">
-        <span class="mono route-who">Quiero desarrollar o invertir</span>
-        <h3 class="route-title">Diseño arquitectónico, co-desarrollo e inversión</h3>
-        <p class="route-text">Arquitectura con lectura financiera para desarrolladores, socios con terreno e inversionistas.</p>
-        <ul><li>Diseño arquitectónico de edificios</li><li>Anteproyecto con pro forma</li><li>Alianzas de co-desarrollo e inversión</li></ul>
+        <span class="mono route-who">Quiero desarrollar un edificio</span>
+        <h3 class="route-title">Diseño arquitectónico</h3>
+        <p class="route-text">Diseño de edificios residenciales y de uso mixto, con lectura financiera desde el anteproyecto.</p>
+        <ul><li>Diseño arquitectónico de edificios</li><li>Anteproyecto con pro forma</li><li>Planos para permisos y construcción</li></ul>
         <a href="diseno-arquitectonico-edificios.html" class="link">Ver diseño arquitectónico →</a>
-        <a href="#modelos" class="link">Ver modelos de trabajo →</a>
       </article>
     </div>
 
