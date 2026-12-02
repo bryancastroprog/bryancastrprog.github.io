@@ -160,6 +160,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .route:last-child { border-right: 0; }
 .route.lead-route { border-top: 2px solid var(--gold); margin-top: -1px; }
 .route-who { color: var(--gold); }
+.route-img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--ink-2, #1a1815); }
+.route-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .route-title { font-size: clamp(26px, 2.4vw, 34px); font-weight: 700; font-stretch: 112%; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
 .route-text { color: var(--on-dark-muted); font-size: 16px; line-height: 1.6; }
 .route ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--on-dark); }
@@ -804,6 +806,7 @@ HOME = head(HOME_TITLE, HOME_DESC, SITE, 'img/ona-fachada-atardecer-og.jpg', hom
     </div>
     <div class="routes">
       <article class="route lead-route">
+        <div class="route-img">{img('edificio-w-aerea', 'Vista aérea del terreno en esquina del Edificio W, San Pedro Sula', 1920, 1080, sizes='(max-width: 1100px) 100vw, 33vw')}</div>
         <span class="mono route-who">Tengo un terreno</span>
         <h3 class="route-title">Prefactibilidad y diagnóstico de terreno</h3>
         <p class="route-text">Antes de invertir en diseño, sabes qué permite la normativa, cuánto puedes construir y si los números cierran.</p>
@@ -811,6 +814,7 @@ HOME = head(HOME_TITLE, HOME_DESC, SITE, 'img/ona-fachada-atardecer-og.jpg', hom
         <a href="prefactibilidad-inmobiliaria.html" class="link">Ver diagnóstico de terreno →</a>
       </article>
       <article class="route">
+        <div class="route-img">{img('navante-lampara-curva', 'Lámpara colgante lineal curva en el techo de la oficina de Navante', 1920, 1079, sizes='(max-width: 1100px) 100vw, 33vw')}</div>
         <span class="mono route-who">Tengo un negocio</span>
         <h3 class="route-title">Diseño de oficinas, clínicas y comercios</h3>
         <p class="route-text">El espacio donde operas es tu primer argumento de ventas. Diseñamos desde cómo funciona tu negocio.</p>
@@ -818,6 +822,7 @@ HOME = head(HOME_TITLE, HOME_DESC, SITE, 'img/ona-fachada-atardecer-og.jpg', hom
         <a href="diseno-estrategico.html" class="link">Ver diseño para negocios →</a>
       </article>
       <article class="route">
+        <div class="route-img">{img('edificio-w-fachada', 'Fachada del Edificio W con celosía de madera, piedra y jardín vertical', 1920, 1080, sizes='(max-width: 1100px) 100vw, 33vw')}</div>
         <span class="mono route-who">Quiero desarrollar un edificio</span>
         <h3 class="route-title">Diseño arquitectónico</h3>
         <p class="route-text">Diseño de edificios residenciales y de uso mixto, con lectura financiera desde el anteproyecto.</p>
