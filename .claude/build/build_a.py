@@ -391,7 +391,7 @@ def head(title, desc, url, og, jsonld):
 def nav(current, home_prefix):
     p = home_prefix
     items = [('Servicios', f'{p}#servicios'), ('Prefactibilidad', 'prefactibilidad-inmobiliaria.html'),
-             ('Diseño para negocios', 'diseno-estrategico.html'), ('Proyectos', f'{p}#proyectos'),
+             ('Diseño arquitectónico', 'diseno-arquitectonico-edificios.html'), ('Proyectos', f'{p}#proyectos'),
              ('ONA', f'{p}#ona'), ('Estudio', f'{p}#estudio'), ('Contacto', f'{p}#contacto')]
     lis = '\n'.join(f'      <li><a href="{h}"{" aria-current=\"page\"" if n == current else ""}>{n}</a></li>' for n, h in items)
     solid = ' solid' if current == 'Prefactibilidad' else ''

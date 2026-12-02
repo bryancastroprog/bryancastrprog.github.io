@@ -1239,7 +1239,7 @@ A_FORM = A_FORM[:A_FORM.index('<option value="">')] + '''<option value="">Selecc
             </select>
           </div>''' + A_FORM[A_FORM.index('</select>') + len('</select>\n          </div>'):]
 
-APAGE = head(A_TITLE, A_DESC, A_URL, 'img/edificio-w-aerea-og.jpg', a_ld) + nav('Diseño de edificios', 'index.html') + f"""
+APAGE = head(A_TITLE, A_DESC, A_URL, 'img/edificio-w-aerea-og.jpg', a_ld) + nav('Diseño arquitectónico', 'index.html') + f"""
 <main>
 <section class="hero" id="inicio" style="min-height:max(600px,min(88svh,820px))">
   <div class="hero-media">{img('edificio-w-aerea', 'Vista aérea del Edificio W, uso mixto en esquina, San Pedro Sula, Honduras', 1920, 1080, lazy=False, cls='on')}</div>
