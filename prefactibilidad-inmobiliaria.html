@@ -201,6 +201,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .route:last-child { border-right: 0; }
 .route.lead-route { border-top: 2px solid var(--gold); margin-top: -1px; }
 .route-who { color: var(--gold); }
+.route-img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--ink-2, #1a1815); }
+.route-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .route-title { font-size: clamp(26px, 2.4vw, 34px); font-weight: 700; font-stretch: 112%; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
 .route-text { color: var(--on-dark-muted); font-size: 16px; line-height: 1.6; }
 .route ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--on-dark); }
