@@ -1,4 +1,4 @@
-"""Genera index.html y prefactibilidad-inmobiliaria.html en la dirección visual A (Obra primero)."""
+"""Genera las páginas de la dirección visual A (Obra primero), incluido el blog."""
 import json, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))  # raíz del repo
 
@@ -66,6 +66,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(180deg, rgba(14, 13, 11, 0.55), rgba(14, 13, 11, 0));
 }
 .nav.scrolled, .nav.solid { background: rgba(14, 13, 11, 0.94); border-bottom-color: var(--line-dark); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* El desenfoque crea un bloque de contención y el menú fijo deja de cubrir la pantalla. */
+.nav:has(.nav-menu.open) { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .nav-inner { display: flex; align-items: center; gap: 40px; height: 76px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--on-dark); }
 .brand svg { height: 24px; width: auto; }
@@ -392,9 +394,9 @@ def nav(current, home_prefix):
     p = home_prefix
     items = [('Servicios', f'{p}#servicios'), ('Prefactibilidad', 'prefactibilidad-inmobiliaria.html'),
              ('Diseño para negocios', 'diseno-estrategico.html'), ('Proyectos', f'{p}#proyectos'),
-             ('ONA', f'{p}#ona'), ('Estudio', f'{p}#estudio'), ('Contacto', f'{p}#contacto')]
+             ('ONA', f'{p}#ona'), ('Estudio', f'{p}#estudio'), ('Blog', 'blog.html'), ('Contacto', f'{p}#contacto')]
     lis = '\n'.join(f'      <li><a href="{h}"{" aria-current=\"page\"" if n == current else ""}>{n}</a></li>' for n, h in items)
-    solid = ' solid' if current == 'Prefactibilidad' else ''
+    solid = ' solid' if current in ('Prefactibilidad', 'Blog') else ''
     return f'''<!-- ============================================================
      CABECERA
      ============================================================ -->
@@ -1535,4 +1537,237 @@ WPAGE = head(W_TITLE, W_DESC, W_URL, 'img/edificio-w-aerea-og.jpg', w_ld) + nav(
 WPAGE = WPAGE.replace('</style>', W_CSS + '</style>', 1)
 open('edificio-w.html', 'w', encoding='utf-8').write(WPAGE)
 exec(open(os.path.join('.claude', 'build', 'paginas_a.py'), encoding='utf-8').read())
-print('ok', len(HOME), len(PREF), len(WPAGE), len(DPAGE), len(LPAGE), len(KPAGE), len(NPAGE), len(PPAGE), len(OPAGE), len(APAGE), len(EPAGE))
+
+# ================================================================== BLOG
+# Plantillas de índice y de artículo. El texto de cada nota es el borrador
+# aprobado; no se reescribe aquí. La suscripción no envía datos.
+BLOG_DATE = '2026-12-16'
+BLOG_DATE_TXT = '16 de diciembre de 2026'
+BLOG_INTRO = (
+    'Aquí la arquitectura, el diseño y el desarrollo inmobiliario van juntos. '
+    'Publicamos análisis de mercado, diseño eficiente, normativa y casos de proyecto, '
+    'desde la mirada de un estudio de arquitectura.'
+)
+BLOG_TITLE = 'Blog de arquitectura en Guatemala | Build &amp; Create Studio'
+BLOG_DESC = (
+    'Arquitectura, diseño y desarrollo inmobiliario juntos: análisis de mercado, '
+    'diseño eficiente, normativa y casos, desde un estudio en Guatemala.'
+)
+BLOG_OG = 'img/ona-fachada-atardecer-og.jpg'
+DISCLAIMER = 'La información es referencial y no constituye una oferta pública de valores ni asesoría financiera.'
+
+BLOG_CSS = r'''
+/* ===== BLOG ===== */
+.blog-intro { margin-top: 28px; }
+.blog-list { margin-top: 64px; border-top: 1px solid var(--line-dark); }
+.blog-item { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 48px; padding: 36px 0; border-bottom: 1px solid var(--line-dark); }
+.blog-item time { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); padding-top: 8px; }
+.blog-item h2 { font-size: clamp(26px, 3vw, 40px); font-weight: 700; font-stretch: 112%; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.blog-item h2 a:hover { color: var(--gold); }
+.blog-item p { color: var(--on-dark-muted); font-size: 16px; line-height: 1.65; margin-top: 12px; max-width: 68ch; }
+.post { max-width: 760px; }
+.post-kicker { color: var(--gold); }
+.post-kicker a:hover { color: var(--on-dark); }
+.post h1 { font-weight: 800; font-stretch: 112%; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; margin: 16px 0 32px; }
+.post-body h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; font-stretch: 112%; line-height: 1.15; letter-spacing: -0.01em; margin: 40px 0 14px; text-wrap: balance; }
+.post-body p { font-size: 18px; line-height: 1.7; margin-bottom: 16px; max-width: 68ch; }
+.post-body a { color: var(--gold); border-bottom: 1px solid rgba(216, 199, 163, 0.5); }
+.post-body a:hover { color: var(--on-dark); }
+.post-back { margin-top: 48px; }
+.post .disclaimer { margin-top: 36px; }
+.also { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line-dark); }
+.also h2 { font-size: 22px; font-weight: 700; font-stretch: 112%; margin: 12px 0 16px; }
+.also ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.also a:hover { color: var(--gold); }
+.subscribe { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; max-width: 720px; margin-top: 36px; }
+.subscribe .field { flex: 1 1 260px; margin: 0; }
+.subscribe button:disabled, .subscribe input:disabled { cursor: not-allowed; opacity: 0.72; }
+.subscribe-note { margin-top: 18px; max-width: 62ch; color: var(--on-dark-muted); font-size: 15px; line-height: 1.6; }
+@media (max-width: 640px) {
+  .blog-item { grid-template-columns: 1fr; gap: 8px; padding: 28px 0; }
+  .post-body p { font-size: 17px; }
+}
+'''
+
+def blog_shell(title, desc, url, jsonld, main, og_type='website'):
+    html = head(title, desc, url, BLOG_OG, jsonld) + nav('Blog', 'index.html') + main + footer('index.html') + BASE_JS.replace('%EXTRA%', '')
+    html = html.replace('</style>', BLOG_CSS + '</style>', 1)
+    if og_type == 'article':
+        html = html.replace(
+            '<meta property="og:type" content="website">',
+            f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{BLOG_DATE}">',
+            1)
+    return html
+
+def blog_index(posts):
+    items = '\n'.join(
+        f'''    <article class="blog-item">
+      <time datetime="{BLOG_DATE}">{BLOG_DATE_TXT}</time>
+      <div>
+        <h2><a href="{p['slug']}">{p['h1']}</a></h2>
+        <p>{p['excerpt']}</p>
+      </div>
+    </article>''' for p in posts)
+    url = SITE + 'blog.html'
+    ld = [
+        {"@context": "https://schema.org", "@type": "Blog", "@id": url + "#blog",
+         "name": "Blog de " + BRAND_TXT, "description": BLOG_DESC, "url": url,
+         "inLanguage": "es", "publisher": {"@id": SITE + "#organizacion"},
+         "blogPost": [{"@type": "BlogPosting", "headline": p["h1"], "url": SITE + p["slug"], "datePublished": BLOG_DATE} for p in posts]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}]
+    main = f'''<main>
+<!-- ============================================================
+     ÍNDICE DEL BLOG
+     ============================================================ -->
+<section class="section on-dark" id="blog">
+  <div class="wrap">
+    <span class="mono sec-label">Build &amp; Create Studio</span>
+    <h1 class="sec-title">Blog</h1>
+    <p class="sec-lead blog-intro">{BLOG_INTRO}</p>
+    <div class="blog-list">
+{items}
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SUSCRIPCIÓN (deshabilitada: sin proveedor)
+     ============================================================ -->
+<section class="section on-dark-2" id="suscripcion">
+  <div class="wrap">
+    <span class="mono sec-label">Correo</span>
+    <h2 class="sec-title">Suscripción <span>por correo.</span></h2>
+    <form class="subscribe" id="blogSubscribe" aria-describedby="subscribeNote">
+      <div class="field">
+        <label for="blog-email">Correo</label>
+        <input type="email" id="blog-email" name="email" autocomplete="email" placeholder="tu@correo.com" disabled>
+      </div>
+      <button type="button" class="btn btn-light" disabled>Suscribirme</button>
+    </form>
+    <p class="subscribe-note" id="subscribeNote">La suscripción por correo está deshabilitada: falta integrar el proveedor.</p>
+  </div>
+</section>
+</main>
+'''
+    return blog_shell(BLOG_TITLE, BLOG_DESC, url, ld, main)
+
+def blog_article(post, posts):
+    url = SITE + post['slug']
+    others = '\n'.join(
+        f'        <li><a href="{o["slug"]}">{o["h1"]}</a></li>'
+        for o in posts if o['slug'] != post['slug'])
+    disc = f'\n      <p class="disclaimer">{DISCLAIMER}</p>' if post.get('disclaimer') else ''
+    ld = [
+        {"@context": "https://schema.org", "@type": "BlogPosting",
+         "headline": post["h1"], "description": post["desc"], "datePublished": BLOG_DATE,
+         "dateModified": BLOG_DATE, "inLanguage": "es", "url": url, "mainEntityOfPage": url,
+         "image": SITE + BLOG_OG,
+         "author": {"@type": "Organization", "name": BRAND_TXT, "url": SITE},
+         "publisher": {"@type": "Organization", "name": BRAND_TXT, "url": SITE,
+                       "logo": {"@type": "ImageObject", "url": SITE + "favicon.svg"}},
+         "isPartOf": {"@type": "Blog", "@id": SITE + "blog.html#blog"}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "blog.html"},
+            {"@type": "ListItem", "position": 3, "name": post["h1"], "item": url}]}]
+    main = f'''<main>
+<!-- ============================================================
+     ARTÍCULO
+     ============================================================ -->
+<article class="section on-dark">
+  <div class="wrap post">
+    <p class="mono post-kicker"><a href="blog.html">Blog</a> · <time datetime="{BLOG_DATE}">{BLOG_DATE_TXT}</time></p>
+    <h1>{post['h1']}</h1>
+    <div class="post-body">
+{post['body']}
+    </div>{disc}
+    <p class="post-back"><a class="link" href="blog.html">Volver al blog</a></p>
+    <aside class="also">
+      <span class="mono sec-label">También en el blog</span>
+      <h2>Otras notas</h2>
+      <ul>
+{others}
+      </ul>
+    </aside>
+  </div>
+</article>
+</main>
+'''
+    return blog_shell(post['title'], post['desc'], url, ld, main, og_type='article')
+
+_AGENDA = f'<a href="{CAL}" target="_blank" rel="noopener">Agenda aquí</a>'
+_WA = f'<a href="{WA}" target="_blank" rel="noopener">+502 5413 1753</a>'
+
+BLOG_POSTS = [
+    {
+        'slug': 'cuando-las-ventas-bajan.html',
+        'h1': 'Cuando las ventas bajan 40 %, cada metro cuadrado tiene que trabajar',
+        'title': 'Cada metro cuadrado en Guatemala | Build &amp; Create Studio',
+        'desc': 'Las ventas de vivienda vertical en la Gran Guatemala cayeron 40 %. El apartamento pasó de 80 m² a 71 m²: cada metro cuadrado tiene que trabajar.',
+        'excerpt': 'Las ventas anualizadas de vivienda vertical en la Gran Guatemala cayeron 40 %, según datos de 4S Real Estate publicados por República el 15 de diciembre de 2026. En el mismo periodo, el apartamento promedio pasó de 80 m² en 2025 a 71 m² en 2026, y el precio del metro cuadrado subió 5.8 %.',
+        'disclaimer': True,
+        'body': f'''      <p>Las ventas anualizadas de vivienda vertical en la Gran Guatemala cayeron 40 %, según datos de 4S Real Estate publicados por República el 15 de diciembre de 2026. En el mismo periodo, el apartamento promedio pasó de 80 m² en 2025 a 71 m² en 2026, y el precio del metro cuadrado subió 5.8 %.</p>
+      <p>Eso no significa que el mercado se detuvo. Hay 240 proyectos verticales activos y el déficit habitacional supera los 2.2 millones de viviendas. Lo que cambió es el margen de error: un proyecto que desperdicia área, o que no cabe en la normativa, se vuelve más difícil de vender y de financiar.</p>
+      <h2>El producto se achicó, no la exigencia</h2>
+      <p>Un apartamento más pequeño tiene que seguir siendo habitable y competitivo. La eficiencia de planta consiste en que la mayor parte de lo construido sea área que se puede vender o usar, sin sacrificar dormitorios ni circulación. En nuestro <a href="index.html#ona">proyecto ONA</a>, en desarrollo en Zona 15, esa relación es de 91.9 %: 17,267 m² vendibles sobre 18,792 m² construidos. Es una cifra de diseño, no una promesa de rentabilidad.</p>
+      <p>Cuando el comprador compara tickets más ajustados, esos metros de diferencia pesan en el precio final y en la velocidad de venta.</p>
+      <h2>Antes de comprar o diseñar, los números del terreno</h2>
+      <p>La prefactibilidad responde tres preguntas antes de comprometer capital: qué se puede construir según la norma, qué programa cabe y si los números preliminares justifican avanzar, ajustar o no avanzar. En <a href="index.html">Build &amp; Create Studio</a> esa es la <a href="prefactibilidad-inmobiliaria.html">etapa 01</a>, y se puede contratar sola.</p>
+      <p>También hay un cambio normativo concreto. El Acuerdo COM-42-2026, Reglamento de Medidas de Mitigación de Obra, pide un Plan de Mitigación para obras de 1,500 m² o más, o excavaciones de 1,000 m³ o más, y entra en vigor a finales de enero de 2027. Revisar el terreno con esa regla a la vista evita rediseños cuando el proyecto ya está avanzado.</p>
+      <h2>Diseñar como quien pone el capital</h2>
+      <p>Pensamos como desarrolladores y entendemos sus números, pero somos un estudio de arquitectura. Miramos cada metro con tres filtros: viabilidad técnica, comercial y financiera. El anteproyecto puede ir acompañado de una pro forma, para que la decisión de diseño y la decisión de inversión hablen el mismo idioma.</p>
+      <p><strong>Agenda una llamada de 30 minutos.</strong> Si tienes un terreno o un proyecto vertical en evaluación, conversemos antes de que entre en vigor la nueva regla. {_AGENDA} o escríbenos por WhatsApp al {_WA}.</p>''',
+    },
+    {
+        'slug': 'invertir-en-propiedad-desde-estados-unidos.html',
+        'h1': 'Invertir en propiedad en Guatemala desde Estados Unidos, con números antes de construir',
+        'title': 'Invertir en Guatemala desde EE. UU. | Build &amp; Create Studio',
+        'desc': 'Invertir en propiedad en Guatemala desde Estados Unidos, con números antes de construir. Diseño, diagnóstico del terreno y un proceso a distancia.',
+        'excerpt': 'Más de 3.6 millones de guatemaltecos viven en Estados Unidos, según el Ministerio de Relaciones Exteriores (enero de 2025). Entre enero y noviembre de 2026, las remesas familiares sumaron US$24,601.8 millones, 5.6 % más que en el mismo periodo del año anterior.',
+        'disclaimer': True,
+        'body': f'''      <p>Más de 3.6 millones de guatemaltecos viven en Estados Unidos, según el Ministerio de Relaciones Exteriores (enero de 2025). Entre enero y noviembre de 2026, las remesas familiares sumaron US$24,601.8 millones, 5.6 % más que en el mismo periodo del año anterior.</p>
+      <p>Una parte de ese dinero va a vivienda. En la encuesta de la OIM de 2022, 12.1 % de las remesas se destinó a construcción de vivienda y 4.3 % a compra de vivienda. Construir o comprar desde lejos es posible, pero el riesgo que más se repite es perder el control: dinero que no se refleja en la obra, papeles del terreno poco claros, falta de contrato y falta de reportes.</p>
+      <h2>Qué conviene saber antes de decidir</h2>
+      <p>Quienes viven afuera buscan cada vez más apartamentos y proyectos de uso mixto en zonas como la 10, la 13 y la 15, porque se administran con menos presencia. Además, el IUSI para vivienda, uso residencial y mixto quedó en 0 por millar con el Decreto 18-2026. Son condiciones favorables, pero no reemplazan la revisión del terreno ni de lo que realmente se puede construir ahí.</p>
+      <h2>Diseño, diagnóstico del terreno y números, antes de construir</h2>
+      <p>Muchas ofertas para la diáspora se centran en la construcción llave en mano. Nuestro punto de partida es anterior: el diseño, el <a href="prefactibilidad-inmobiliaria.html">diagnóstico del terreno</a> y los números antes de construir.</p>
+      <p>Eso significa revisar qué permite el lote, proponer un diseño y dejar claro, con cifras preliminares, cuánto podría costar y si conviene avanzar. El proceso tiene <a href="index.html#proceso">cuatro etapas</a>, desde el diagnóstico hasta el acompañamiento en obra, y se puede empezar solo por la primera. Así decides con información, aunque estés en otro país.</p>
+      <h2>Un proceso que se puede seguir a distancia</h2>
+      <p>Trabajamos por etapas contratables, con estados claros de cada proyecto. La primera conversación puede ser una llamada de 30 minutos, para entender el terreno, el objetivo y desde dónde nos contactas.</p>
+      <p><strong>Agenda una llamada.</strong> Si estás pensando en construir o invertir en Guatemala desde Estados Unidos, agenda 30 minutos con Bryan. {_AGENDA} o escríbenos por WhatsApp al {_WA}.</p>''',
+    },
+    {
+        'slug': 'mas-empresas-mas-franquicias.html',
+        'h1': 'Más empresas, más franquicias y un espacio que tiene que vender',
+        'title': 'Franquicias y locales en Guatemala | Build &amp; Create Studio',
+        'desc': 'Más empresas y más franquicias en Guatemala. El local tiene que vender y poder repetirse: oficinas, comercios y kioscos ya construidos por el estudio.',
+        'excerpt': 'En el primer semestre de 2026 se inscribieron 35,621 empresas en el Registro Mercantil, 9 % más que en el mismo periodo de 2025. En franquicias hay más de 650 marcas activas, y el inversionista que predomina busca negocios que se puedan replicar.',
+        'disclaimer': False,
+        'body': f'''      <p>En el primer semestre de 2026 se inscribieron 35,621 empresas en el Registro Mercantil, 9 % más que en el mismo periodo de 2025. En franquicias hay más de 650 marcas activas, y el inversionista que predomina busca negocios que se puedan replicar.</p>
+      <p>Al mismo tiempo, los centros comerciales siguen creciendo. Portales inauguró su tercera fase en noviembre de 2026, con US$85 millones de inversión y 100 conceptos comerciales nuevos. Metrocentro Villa Nueva sumó más de 30 tiendas en su fase 3. Para una marca que abre, el local deja de ser solo un lugar: es parte de cómo se presenta y de cuánto cuesta repetirla.</p>
+      <h2>Un espacio pensado para abrir y para repetirse</h2>
+      <p>Diseñar un local, una oficina o un kiosco implica resolver la operación, la marca y el mobiliario a la vez. Cuando el negocio planea una segunda o tercera sede, conviene que el diseño se pueda adaptar sin empezar de cero.</p>
+      <h2>Lo que ya está construido</h2>
+      <p><a href="kishi-books.html">Kishi Books</a> trabaja con <a href="index.html">Build &amp; Create Studio</a> desde 2024 y tiene tres sedes diseñadas por el estudio: Peri Roosevelt, Naranjo Mall y Plaza Girasoles, en Chiquimula. Su fundadora, Ady Hernández, lo resume así en nuestro sitio: están «abriéndonos puertas en más centros comerciales del país. Vamos por nuestra cuarta tienda con BC Studio.»</p>
+      <p>También están construidos la oficina de <a href="navante.html">Navante</a>, de 96 m², y la oficina de <a href="anker-logistics.html">Anker Logistics</a>, de 76 m², en Torres Pradera, Zona 10.</p>
+      <h2>De la idea del local a un espacio listo para abrir</h2>
+      <p>Diseñamos oficinas, clínicas, comercios, restaurantes y mobiliario como kioscos y exhibición. Si estás abriendo tu primer punto o preparando el siguiente, la conversación empieza por el espacio, el uso y el presupuesto.</p>
+      <p><strong>Agenda una llamada.</strong> Cuéntanos qué negocio quieres abrir o replicar. {_AGENDA} o escríbenos por WhatsApp al {_WA}.</p>''',
+    },
+]
+
+_frase = 'Pensamos como desarrolladores y entendemos sus números, pero somos un estudio de arquitectura.'
+if _frase not in BLOG_POSTS[0]['body']:
+    raise SystemExit('Falta la frase del estudio en el primer artículo')
+
+BLOG_INDEX = blog_index(BLOG_POSTS)
+open('blog.html', 'w', encoding='utf-8').write(BLOG_INDEX)
+BLOG_PAGES = []
+for _post in BLOG_POSTS:
+    _page = blog_article(_post, BLOG_POSTS)
+    open(_post['slug'], 'w', encoding='utf-8').write(_page)
+    BLOG_PAGES.append(_page)
+
+print('ok', len(HOME), len(PREF), len(WPAGE), len(DPAGE), len(LPAGE), len(KPAGE), len(NPAGE), len(PPAGE), len(OPAGE), len(APAGE), len(EPAGE), len(BLOG_INDEX), *(len(p) for p in BLOG_PAGES))
