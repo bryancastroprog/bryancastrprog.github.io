@@ -1540,7 +1540,7 @@ exec(open(os.path.join('.claude', 'build', 'paginas_a.py'), encoding='utf-8').re
 
 # ================================================================== BLOG
 # Plantillas de índice y de artículo. El texto de cada nota es el borrador
-# aprobado; no se reescribe aquí. La suscripción no envía datos.
+# aprobado; no se reescribe aquí. La suscripción envía a Brevo (formulario «Suscripción blog», lista #3).
 BLOG_DATE = '2026-12-16'
 BLOG_DATE_TXT = '16 de diciembre de 2026'
 BLOG_INTRO = (
@@ -1645,9 +1645,87 @@ BLOG_CSS = r'''
 }
 '''
 
+# CSS y envío solo del índice (el formulario no está en los artículos).
+# El honeypot se recorta dentro del formulario: left:-5000px ensancha el scroll.
+SUBSCRIBE_CSS = r'''
+/* Suscripción del blog conectada a Brevo. Usa las variables y clases existentes
+   (.subscribe, .field, .btn). Solo agrega lo necesario para nombre + estado. */
+.subscribe-lead { margin-top: 22px; max-width: 46ch; color: var(--on-dark-muted); font-size: 18px; line-height: 1.55; }
+.subscribe { position: relative; max-width: 980px; }
+.subscribe button[disabled] { cursor: progress; opacity: 0.72; }
+.subscribe-hp { position: absolute !important; left: 0 !important; top: 0 !important; width: 1px !important; height: 1px !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; border: 0 !important; white-space: nowrap !important; }
+.subscribe-status { margin-top: 18px; max-width: 62ch; font-size: 15px; line-height: 1.6; color: var(--gold); }
+.subscribe-status[data-state="error"] { color: #f0b4a0; }
+.subscribe-status[hidden] { display: none; }
+'''
+
+SUBSCRIBE_JS = r'''// Suscripción del blog -> Brevo (lista #3 "Blog Subscribers", fijada en el formulario de Brevo).
+// Envía por AJAX al action del formulario con ?isAjax=1, igual que el script oficial de Brevo
+// (sibforms.com/forms/end-form/build/main.js), y lee la respuesta JSON {success, message, redirect}.
+(function () {
+  var form = document.getElementById('blogSubscribe');
+  if (!form) return;
+  var status = document.getElementById('subscribeStatus');
+  var button = form.querySelector('button[type="submit"]');
+  var PLACEHOLDER = 'PENDIENTE_BREVO_FORM_ACTION';
+
+  function show(msg, state) {
+    if (!status) return;
+    status.textContent = msg;
+    status.dataset.state = state || '';
+    status.hidden = false;
+  }
+
+  function connected() {
+    var a = form.getAttribute('action') || '';
+    return /^https:\/\/[a-z0-9]+\.sibforms\.com\/serve\/.+/i.test(a) && a.indexOf(PLACEHOLDER) === -1;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!connected()) {
+      show('La suscripción todavía no está conectada.', 'error');
+      return;
+    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    var action = form.getAttribute('action');
+    var data = new FormData(form);
+    if (button) button.disabled = true;
+    show('Enviando…', '');
+
+    fetch(action + (action.indexOf('?') === -1 ? '?' : '&') + 'isAjax=1', {
+      method: 'POST',
+      body: data,
+      credentials: 'omit'
+    }).then(function (res) {
+      return res.json();
+    }).then(function (json) {
+      if (json && json.success) {
+        if (json.redirect) { window.location.assign(json.redirect); return; }
+        form.reset();
+        show((json.message && String(json.message).replace(/<[^>]*>/g, '')) ||
+             'Gracias. Recibimos tu suscripción.', 'ok');
+      } else {
+        show((json && json.message && String(json.message).replace(/<[^>]*>/g, '')) ||
+             'No pudimos guardar tu suscripción. Inténtalo de nuevo.', 'error');
+      }
+    }).catch(function () {
+      show('No pudimos guardar tu suscripción. Inténtalo de nuevo.', 'error');
+    }).then(function () {
+      if (button) button.disabled = false;
+    });
+  });
+})();
+'''
+
 def blog_shell(title, desc, url, jsonld, main, og_type='website'):
     html = head(title, desc, url, BLOG_OG, jsonld) + nav('Blog', 'index.html') + main + footer('index.html') + BASE_JS.replace('%EXTRA%', '')
-    html = html.replace('</style>', BLOG_CSS + '</style>', 1)
+    css = BLOG_CSS
+    if 'id="blogSubscribe"' in main:
+        css += SUBSCRIBE_CSS
+        html = html.replace('</body>', '<script>\n' + SUBSCRIBE_JS + '</script>\n</body>', 1)
+    html = html.replace('</style>', css + '</style>', 1)
     if og_type == 'article':
         html = html.replace(
             '<meta property="og:type" content="website">',
@@ -1689,20 +1767,33 @@ def blog_index(posts):
 </section>
 
 <!-- ============================================================
-     SUSCRIPCIÓN (deshabilitada: sin proveedor)
+     SUSCRIPCIÓN — Brevo, formulario "Suscripción blog", lista #3 "Blog Subscribers".
+     La lista de destino se configura en Brevo, en el formulario (no hay campo oculto).
+     Envío AJAX: ver SUBSCRIBE_JS.
      ============================================================ -->
 <section class="section on-dark-2" id="suscripcion">
   <div class="wrap">
-    <span class="mono sec-label">Correo</span>
+    <span class="mono sec-label">Build &amp; Create Studio · Correo</span>
     <h2 class="sec-title">Suscripción <span>por correo.</span></h2>
-    <form class="subscribe" id="blogSubscribe" aria-describedby="subscribeNote">
+    <p class="subscribe-lead">Recibe las próximas notas del blog de Build &amp; Create Studio.</p>
+    <form class="subscribe" id="blogSubscribe" aria-describedby="subscribeNote"
+          method="POST" action="https://4dfa0109.sibforms.com/serve/MUIFAHTz1qvvycGUtjvR9z-U1gqVPPCe4RgQ2ueclPP_DfYmdrQbl4hZxZI2DM3qqQa_EtwMGgAds_ltOZrm77vVf6zPsF5yoNyM-SSpcMSm0pyVn9mp7bHVv8L6-XHTjT7o_jeSnfhmkQv4-miJ3ceExuzapC1L3Db4f__uJVpP-s9km64zGdOQTS6Pc_WXxoJZs15qeqjPi732Yw==" data-brevo-list="3">
+      <div class="field">
+        <label for="blog-name">Nombre</label>
+        <input type="text" id="blog-name" name="FIRSTNAME" maxlength="200" autocomplete="given-name" placeholder="Tu nombre">
+      </div>
       <div class="field">
         <label for="blog-email">Correo</label>
-        <input type="email" id="blog-email" name="email" autocomplete="email" placeholder="tu@correo.com" disabled>
+        <input type="email" id="blog-email" name="EMAIL" autocomplete="email" placeholder="tu@correo.com" required>
       </div>
-      <button type="button" class="btn btn-light" disabled>Suscribirme</button>
+      <button type="submit" class="btn btn-light">Suscribirme</button>
+      <!-- Antispam de Brevo (honeypot): debe quedar vacío y oculto -->
+      <input type="text" name="email_address_check" value="" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="es">
+      <input type="hidden" name="html_type" value="simple">
     </form>
-    <p class="subscribe-note" id="subscribeNote">La suscripción por correo está deshabilitada: falta integrar el proveedor.</p>
+    <p class="subscribe-status" id="subscribeStatus" role="status" aria-live="polite" hidden></p>
+    <p class="subscribe-note" id="subscribeNote">Al suscribirte, tu nombre y tu correo quedan en la lista de suscriptores del blog de Build &amp; Create Studio. Puedes darte de baja cuando quieras.</p>
   </div>
 </section>
 </main>
