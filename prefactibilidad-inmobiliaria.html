@@ -107,6 +107,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(180deg, rgba(14, 13, 11, 0.55), rgba(14, 13, 11, 0));
 }
 .nav.scrolled, .nav.solid { background: rgba(14, 13, 11, 0.94); border-bottom-color: var(--line-dark); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* El desenfoque crea un bloque de contención y el menú fijo deja de cubrir la pantalla. */
+.nav:has(.nav-menu.open) { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .nav-inner { display: flex; align-items: center; gap: 40px; height: 76px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--on-dark); }
 .brand svg { height: 24px; width: auto; }
@@ -502,6 +504,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <li><a href="index.html#proyectos">Proyectos</a></li>
       <li><a href="index.html#ona">ONA</a></li>
       <li><a href="index.html#estudio">Estudio</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="index.html#contacto">Contacto</a></li>
       <li class="menu-cta"><a href="prefactibilidad-inmobiliaria.html#solicitar">Solicitar diagnóstico de terreno</a></li>
     </ul>
