@@ -1583,9 +1583,65 @@ BLOG_CSS = r'''
 .subscribe .field { flex: 1 1 260px; margin: 0; }
 .subscribe button:disabled, .subscribe input:disabled { cursor: not-allowed; opacity: 0.72; }
 .subscribe-note { margin-top: 18px; max-width: 62ch; color: var(--on-dark-muted); font-size: 15px; line-height: 1.6; }
+
+/* ---------- ARTÍCULO: HERO, CIFRAS Y APOYOS ---------- */
+.post-article { padding-top: 77px; }
+.post-article .section { padding-top: 48px; }
+.post-hero { position: relative; margin: 0; height: min(72vh, 720px); min-height: 280px; overflow: hidden; background: var(--ink-2); }
+.post-hero img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, center); }
+.post-hero::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(180deg, rgba(14, 13, 11, 0), rgba(14, 13, 11, 0.82)); z-index: 1; pointer-events: none; }
+.post-hero figcaption { position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); width: min(1320px, 100%); padding: 64px max(24px, env(safe-area-inset-right, 0px)) 18px max(24px, env(safe-area-inset-left, 0px)); color: var(--gold); }
+.post-stats { margin: 0 0 36px; border-top: 1px solid var(--line-dark); max-width: 100%; }
+.post-stats-kicker { color: var(--gold); padding-top: 16px; }
+.post-stats dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin: 0; }
+.post-stats dl > div { min-width: 0; padding: 18px 0 16px; border-bottom: 1px solid var(--line-dark); }
+.post-stats .stat-wide { grid-column: 1 / -1; }
+.post-stats dt { color: var(--on-dark-muted); margin-bottom: 8px; line-height: 1.45; text-wrap: pretty; }
+.post-stats dd { font-size: clamp(34px, 5vw, 56px); font-weight: 300; font-stretch: 75%; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.post-stats dd.stat-long { font-size: clamp(26px, 4.2vw, 44px); }
+.post-stats dd small { font-size: max(12px, 0.42em); color: var(--gold); font-weight: 300; letter-spacing: 0; margin-left: 0.12em; }
+.post-stats dd small.pre { margin-left: 0; margin-right: 0.15em; }
+.post-stats .qual { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.stat-note { margin: 8px 0 14px; font-size: 15px; line-height: 1.5; color: var(--on-dark-muted); }
+.stat-note b { color: var(--gold); font-weight: 500; }
+.stat-compare-row, .stat-meter { margin-top: 14px; }
+.stat-compare-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 72px; gap: 12px; align-items: center; }
+.stat-compare-row > span:first-child, .stat-compare-row b, .stat-meter-top { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.stat-compare-row b { color: var(--gold); text-align: right; font-weight: 500; }
+.stat-meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; color: var(--on-dark-muted); }
+.stat-meter-top b { color: var(--gold); font-weight: 500; white-space: nowrap; }
+.stat-meter-top span { min-width: 0; }
+.stat-bar { display: block; height: 6px; background: rgba(243, 241, 236, 0.16); }
+.stat-bar i { display: block; height: 100%; width: var(--w, 100%); max-width: 100%; background: var(--gold); }
+.post-figure, .post-pair { margin: 8px 0 28px; max-width: 100%; }
+.post-figure img, .post-pair img { width: 100%; height: auto; border-radius: var(--radius); }
+.post-figure img { aspect-ratio: 16 / 10; object-fit: cover; }
+.post-figure.plan img { aspect-ratio: 1266 / 832; object-fit: contain; background: var(--paper); }
+.post-figure figcaption, .post-pair figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; color: var(--on-dark-muted); }
+.post-figure figcaption strong, .post-pair figcaption strong { color: var(--gold); font-weight: 500; }
+.post-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.post-pair figure { min-width: 0; }
+.post-pair img { aspect-ratio: 4 / 3; object-fit: cover; }
+.filter-row { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 28px; padding: 18px 0; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+.filter-row li { min-width: 0; }
+.filter-row svg { width: 36px; height: 36px; stroke: var(--gold); fill: none; stroke-width: 1.25; }
+.filter-row span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); overflow-wrap: anywhere; }
+.stage-line { margin: 4px 0 28px; }
+.stage-line-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stage-line-track i { display: block; height: 1px; background: var(--gold); position: relative; }
+.stage-line-track i::before { content: ''; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border: 1px solid var(--gold); border-radius: 50%; background: var(--ink); }
+.stage-line figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--on-dark-muted); }
+.stage-line figcaption span:last-child { text-align: right; }
 @media (max-width: 640px) {
   .blog-item { grid-template-columns: 1fr; gap: 8px; padding: 28px 0; }
   .post-body p { font-size: 17px; }
+  .post-hero { height: min(48vh, 380px); min-height: 240px; }
+  .post-article .section { padding-top: 36px; }
+  .post-stats dl, .post-pair { grid-template-columns: 1fr; }
+  .post-stats dl > div { padding-right: 0; }
+  .stat-compare-row { grid-template-columns: 46px minmax(0, 1fr) 64px; gap: 8px; }
+  .stage-line figcaption { flex-direction: column; gap: 6px; }
+  .stage-line figcaption span:last-child { text-align: left; }
 }
 '''
 
@@ -1659,6 +1715,8 @@ def blog_article(post, posts):
         f'        <li><a href="{o["slug"]}">{o["h1"]}</a></li>'
         for o in posts if o['slug'] != post['slug'])
     disc = f'\n      <p class="disclaimer">{DISCLAIMER}</p>' if post.get('disclaimer') else ''
+    hero = post.get('hero', '')
+    lead = post.get('lead', '')
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting",
          "headline": post["h1"], "description": post["desc"], "datePublished": BLOG_DATE,
@@ -1676,10 +1734,13 @@ def blog_article(post, posts):
 <!-- ============================================================
      ARTÍCULO
      ============================================================ -->
-<article class="section on-dark">
+<article class="post-article">
+{hero}
+<div class="section on-dark">
   <div class="wrap post">
     <p class="mono post-kicker"><a href="blog.html">Blog</a> · <time datetime="{BLOG_DATE}">{BLOG_DATE_TXT}</time></p>
     <h1>{post['h1']}</h1>
+{lead}
     <div class="post-body">
 {post['body']}
     </div>{disc}
@@ -1692,6 +1753,7 @@ def blog_article(post, posts):
       </ul>
     </aside>
   </div>
+</div>
 </article>
 </main>
 '''
@@ -1700,9 +1762,122 @@ def blog_article(post, posts):
 _AGENDA = f'<a href="{CAL}" target="_blank" rel="noopener">Agenda aquí</a>'
 _WA = f'<a href="{WA}" target="_blank" rel="noopener">+502 5413 1753</a>'
 
+def blog_hero(stem, alt, w, h, caption, pos='center', webp=True):
+    photo = img(stem, alt, w, h, sizes='100vw', lazy=False, webp=webp)
+    return f'<figure class="post-hero" style="--pos: {pos}">\n  {photo}\n  <figcaption class="mono">{caption}</figcaption>\n</figure>'
+
+def blog_photo(stem, alt, w, h, strong, span, plan=False, webp=True):
+    cls = 'post-figure plan' if plan else 'post-figure'
+    photo = img(stem, alt, w, h, sizes='(max-width: 760px) 100vw, 760px', webp=webp)
+    return f'''      <figure class="{cls}">
+        {photo}
+        <figcaption class="mono"><strong>{strong}</strong><span>{span}</span></figcaption>
+      </figure>'''
+
+def blog_pair(left, right):
+    def one(stem, alt, w, h, strong, span, webp):
+        photo = img(stem, alt, w, h, sizes='(max-width: 640px) 100vw, 360px', webp=webp)
+        return f'''        <figure>
+          {photo}
+          <figcaption class="mono"><strong>{strong}</strong><span>{span}</span></figcaption>
+        </figure>'''
+    return '      <div class="post-pair">\n' + one(*left) + '\n' + one(*right) + '\n      </div>'
+
+_HERO_SALES = blog_hero(
+    'ona-fachada-atardecer',
+    'Torre residencial ONA al atardecer, Zona 15, Ciudad de Guatemala',
+    1365, 768, 'ONA · Zona 15', pos='center 42%', webp=False)
+_HERO_US = blog_hero(
+    'ona-fachada-organica',
+    'Fachada orgánica de ONA en vista contrapicada',
+    1365, 768, 'ONA · Zona 15', pos='center', webp=False)
+_HERO_FRAN = blog_hero(
+    'kbchiq-fachada',
+    'Fachada del kiosco Kishi Books en Plaza Girasoles, Chiquimula, con el logotipo de la marca iluminado',
+    1920, 1079, 'Kishi Books · Plaza Girasoles, Chiquimula', pos='42% 60%')
+_PHOTO_PLAN = blog_photo(
+    'ona-planta-tipo',
+    'Planta arquitectónica tipo de ONA',
+    1266, 832, 'ONA', 'Planta tipo · Zona 15', plan=True, webp=False)
+_PHOTO_LOBBY = blog_photo(
+    'ona-lobby',
+    'Lobby principal de ONA',
+    1365, 768, 'ONA', 'Zona 15', webp=False)
+_PHOTO_KISHI = blog_photo(
+    'kishi-books-escalera',
+    'Kiosco de madera curvada de Kishi Books, Peri Roosevelt, Ciudad de Guatemala',
+    1920, 1442, 'Kishi Books', 'Peri Roosevelt')
+_PHOTO_OFFICES = blog_pair(
+    ('navante-lampara-curva', 'Lámpara colgante lineal curva en el techo de la oficina de Navante', 1920, 1079, 'Navante', '96 m²', True),
+    ('anker-logistics-recepcion', 'Recepción de Anker Logistics con muro de listones de madera y logotipo', 1920, 1442, 'Anker Logistics', '76 m²', True))
+_FILTERS = '''      <ul class="filter-row" aria-label="Tres filtros: viabilidad técnica, comercial y financiera">
+        <li><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="6" width="24" height="24"/><path d="M6 18h24M18 6v24"/></svg><span>Técnica</span></li>
+        <li><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 16V30h22V16"/><path d="M5 16l3-8h20l3 8"/><path d="M5 16c2.2 2.6 4.2 2.6 6.4 0s4.2-2.6 6.4 0 4.2 2.6 6.4 0 4.2-2.6 6.4 0"/></svg><span>Comercial</span></li>
+        <li><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 28h24"/><path d="M8 23l6-5 5 3 9-11"/></svg><span>Financiera</span></li>
+      </ul>'''
+_STAGES = '''      <figure class="stage-line">
+        <div class="stage-line-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <figcaption class="mono"><span>Diagnóstico</span><span>Acompañamiento en obra</span></figcaption>
+      </figure>'''
+_LEAD_SALES = '''    <aside class="post-stats" aria-label="Cifras citadas en el artículo">
+      <p class="mono post-stats-kicker">Cifras del artículo</p>
+      <dl>
+        <div><dt class="mono">Ventas de vivienda vertical</dt><dd>−40<small> %</small></dd></div>
+        <div><dt class="mono">Precio del m²</dt><dd>+5.8<small> %</small></dd></div>
+        <div><dt class="mono">Proyectos verticales activos</dt><dd>240</dd></div>
+        <div><dt class="mono">Déficit habitacional</dt><dd><span class="qual">superior a</span> 2.2<small> millones</small></dd></div>
+        <div class="stat-wide">
+          <dt class="mono">Apartamento promedio</dt>
+          <div class="stat-compare">
+            <div class="stat-compare-row"><span>2025</span><span class="stat-bar" aria-hidden="true"><i style="--w:100%"></i></span><b>80 m²</b></div>
+            <div class="stat-compare-row"><span>2026</span><span class="stat-bar" aria-hidden="true"><i style="--w:calc(71 / 80 * 100%)"></i></span><b>71 m²</b></div>
+          </div>
+        </div>
+        <div class="stat-wide">
+          <dt class="mono">ONA · eficiencia de planta</dt>
+          <dd>91.9<small> %</small></dd>
+          <p class="stat-note"><b>17,267 m²</b> vendibles sobre <b>18,792 m²</b> construidos</p>
+          <span class="stat-bar" aria-hidden="true"><i style="--w:91.9%"></i></span>
+        </div>
+      </dl>
+    </aside>'''
+_LEAD_US = '''    <aside class="post-stats" aria-label="Cifras citadas en el artículo">
+      <p class="mono post-stats-kicker">Cifras del artículo</p>
+      <dl>
+        <div><dt class="mono">Guatemaltecos en Estados Unidos</dt><dd><span class="qual">más de</span> 3.6<small> millones</small></dd></div>
+        <div><dt class="mono">Más que el mismo periodo del año anterior</dt><dd>+5.6<small> %</small></dd></div>
+        <div class="stat-wide"><dt class="mono">Remesas familiares · enero y noviembre de 2026</dt><dd class="stat-long"><small class="pre">US$</small>24,601.8<small> millones</small></dd></div>
+        <div class="stat-wide">
+          <dt class="mono">Remesas a vivienda · encuesta de la OIM de 2022</dt>
+          <div class="stat-meter">
+            <div class="stat-meter-top"><span>Construcción de vivienda</span><b>12.1 %</b></div>
+            <span class="stat-bar" aria-hidden="true"><i style="--w:12.1%"></i></span>
+          </div>
+          <div class="stat-meter">
+            <div class="stat-meter-top"><span>Compra de vivienda</span><b>4.3 %</b></div>
+            <span class="stat-bar" aria-hidden="true"><i style="--w:4.3%"></i></span>
+          </div>
+        </div>
+        <div class="stat-wide"><dt class="mono">IUSI · vivienda, uso residencial y mixto</dt><dd>0<small> por millar</small></dd></div>
+      </dl>
+    </aside>'''
+_LEAD_FRAN = '''    <aside class="post-stats" aria-label="Cifras citadas en el artículo">
+      <p class="mono post-stats-kicker">Cifras del artículo</p>
+      <dl>
+        <div><dt class="mono">Empresas inscritas</dt><dd>35,621</dd></div>
+        <div><dt class="mono">Más que el mismo periodo de 2025</dt><dd>+9<small> %</small></dd></div>
+        <div><dt class="mono">Marcas de franquicia activas</dt><dd><span class="qual">más de</span> 650</dd></div>
+        <div><dt class="mono">Tiendas en Metrocentro Villa Nueva</dt><dd><span class="qual">más de</span> 30</dd></div>
+        <div><dt class="mono">Portales · inversión</dt><dd><small class="pre">US$</small>85<small> millones</small></dd></div>
+        <div><dt class="mono">Conceptos comerciales nuevos, Portales</dt><dd>100</dd></div>
+      </dl>
+    </aside>'''
+
 BLOG_POSTS = [
     {
         'slug': 'cuando-las-ventas-bajan.html',
+        'hero': _HERO_SALES,
+        'lead': _LEAD_SALES,
         'h1': 'Cuando las ventas bajan 40 %, cada metro cuadrado tiene que trabajar',
         'title': 'Cada metro cuadrado en Guatemala | Build &amp; Create Studio',
         'desc': 'Las ventas de vivienda vertical en la Gran Guatemala cayeron 40 %. El apartamento pasó de 80 m² a 71 m²: cada metro cuadrado tiene que trabajar.',
@@ -1712,16 +1887,20 @@ BLOG_POSTS = [
       <p>Eso no significa que el mercado se detuvo. Hay 240 proyectos verticales activos y el déficit habitacional supera los 2.2 millones de viviendas. Lo que cambió es el margen de error: un proyecto que desperdicia área, o que no cabe en la normativa, se vuelve más difícil de vender y de financiar.</p>
       <h2>El producto se achicó, no la exigencia</h2>
       <p>Un apartamento más pequeño tiene que seguir siendo habitable y competitivo. La eficiencia de planta consiste en que la mayor parte de lo construido sea área que se puede vender o usar, sin sacrificar dormitorios ni circulación. En nuestro <a href="index.html#ona">proyecto ONA</a>, en desarrollo en Zona 15, esa relación es de 91.9 %: 17,267 m² vendibles sobre 18,792 m² construidos. Es una cifra de diseño, no una promesa de rentabilidad.</p>
+{_PHOTO_PLAN}
       <p>Cuando el comprador compara tickets más ajustados, esos metros de diferencia pesan en el precio final y en la velocidad de venta.</p>
       <h2>Antes de comprar o diseñar, los números del terreno</h2>
       <p>La prefactibilidad responde tres preguntas antes de comprometer capital: qué se puede construir según la norma, qué programa cabe y si los números preliminares justifican avanzar, ajustar o no avanzar. En <a href="index.html">Build &amp; Create Studio</a> esa es la <a href="prefactibilidad-inmobiliaria.html">etapa 01</a>, y se puede contratar sola.</p>
       <p>También hay un cambio normativo concreto. El Acuerdo COM-42-2026, Reglamento de Medidas de Mitigación de Obra, pide un Plan de Mitigación para obras de 1,500 m² o más, o excavaciones de 1,000 m³ o más, y entra en vigor a finales de enero de 2027. Revisar el terreno con esa regla a la vista evita rediseños cuando el proyecto ya está avanzado.</p>
       <h2>Diseñar como quien pone el capital</h2>
       <p>Pensamos como desarrolladores y entendemos sus números, pero somos un estudio de arquitectura. Miramos cada metro con tres filtros: viabilidad técnica, comercial y financiera. El anteproyecto puede ir acompañado de una pro forma, para que la decisión de diseño y la decisión de inversión hablen el mismo idioma.</p>
+{_FILTERS}
       <p><strong>Agenda una llamada de 30 minutos.</strong> Si tienes un terreno o un proyecto vertical en evaluación, conversemos antes de que entre en vigor la nueva regla. {_AGENDA} o escríbenos por WhatsApp al {_WA}.</p>''',
     },
     {
         'slug': 'invertir-en-propiedad-desde-estados-unidos.html',
+        'hero': _HERO_US,
+        'lead': _LEAD_US,
         'h1': 'Invertir en propiedad en Guatemala desde Estados Unidos, con números antes de construir',
         'title': 'Invertir en Guatemala desde EE. UU. | Build &amp; Create Studio',
         'desc': 'Invertir en propiedad en Guatemala desde Estados Unidos, con números antes de construir. Diseño, diagnóstico del terreno y un proceso a distancia.',
@@ -1731,15 +1910,19 @@ BLOG_POSTS = [
       <p>Una parte de ese dinero va a vivienda. En la encuesta de la OIM de 2022, 12.1 % de las remesas se destinó a construcción de vivienda y 4.3 % a compra de vivienda. Construir o comprar desde lejos es posible, pero el riesgo que más se repite es perder el control: dinero que no se refleja en la obra, papeles del terreno poco claros, falta de contrato y falta de reportes.</p>
       <h2>Qué conviene saber antes de decidir</h2>
       <p>Quienes viven afuera buscan cada vez más apartamentos y proyectos de uso mixto en zonas como la 10, la 13 y la 15, porque se administran con menos presencia. Además, el IUSI para vivienda, uso residencial y mixto quedó en 0 por millar con el Decreto 18-2026. Son condiciones favorables, pero no reemplazan la revisión del terreno ni de lo que realmente se puede construir ahí.</p>
+{_PHOTO_LOBBY}
       <h2>Diseño, diagnóstico del terreno y números, antes de construir</h2>
       <p>Muchas ofertas para la diáspora se centran en la construcción llave en mano. Nuestro punto de partida es anterior: el diseño, el <a href="prefactibilidad-inmobiliaria.html">diagnóstico del terreno</a> y los números antes de construir.</p>
       <p>Eso significa revisar qué permite el lote, proponer un diseño y dejar claro, con cifras preliminares, cuánto podría costar y si conviene avanzar. El proceso tiene <a href="index.html#proceso">cuatro etapas</a>, desde el diagnóstico hasta el acompañamiento en obra, y se puede empezar solo por la primera. Así decides con información, aunque estés en otro país.</p>
+{_STAGES}
       <h2>Un proceso que se puede seguir a distancia</h2>
       <p>Trabajamos por etapas contratables, con estados claros de cada proyecto. La primera conversación puede ser una llamada de 30 minutos, para entender el terreno, el objetivo y desde dónde nos contactas.</p>
       <p><strong>Agenda una llamada.</strong> Si estás pensando en construir o invertir en Guatemala desde Estados Unidos, agenda 30 minutos con Bryan. {_AGENDA} o escríbenos por WhatsApp al {_WA}.</p>''',
     },
     {
         'slug': 'mas-empresas-mas-franquicias.html',
+        'hero': _HERO_FRAN,
+        'lead': _LEAD_FRAN,
         'h1': 'Más empresas, más franquicias y un espacio que tiene que vender',
         'title': 'Franquicias y locales en Guatemala | Build &amp; Create Studio',
         'desc': 'Más empresas y más franquicias en Guatemala. El local tiene que vender y poder repetirse: oficinas, comercios y kioscos ya construidos por el estudio.',
@@ -1751,7 +1934,9 @@ BLOG_POSTS = [
       <p>Diseñar un local, una oficina o un kiosco implica resolver la operación, la marca y el mobiliario a la vez. Cuando el negocio planea una segunda o tercera sede, conviene que el diseño se pueda adaptar sin empezar de cero.</p>
       <h2>Lo que ya está construido</h2>
       <p><a href="kishi-books.html">Kishi Books</a> trabaja con <a href="index.html">Build &amp; Create Studio</a> desde 2024 y tiene tres sedes diseñadas por el estudio: Peri Roosevelt, Naranjo Mall y Plaza Girasoles, en Chiquimula. Su fundadora, Ady Hernández, lo resume así en nuestro sitio: están «abriéndonos puertas en más centros comerciales del país. Vamos por nuestra cuarta tienda con BC Studio.»</p>
+{_PHOTO_KISHI}
       <p>También están construidos la oficina de <a href="navante.html">Navante</a>, de 96 m², y la oficina de <a href="anker-logistics.html">Anker Logistics</a>, de 76 m², en Torres Pradera, Zona 10.</p>
+{_PHOTO_OFFICES}
       <h2>De la idea del local a un espacio listo para abrir</h2>
       <p>Diseñamos oficinas, clínicas, comercios, restaurantes y mobiliario como kioscos y exhibición. Si estás abriendo tu primer punto o preparando el siguiente, la conversación empieza por el espacio, el uso y el presupuesto.</p>
       <p><strong>Agenda una llamada.</strong> Cuéntanos qué negocio quieres abrir o replicar. {_AGENDA} o escríbenos por WhatsApp al {_WA}.</p>''',

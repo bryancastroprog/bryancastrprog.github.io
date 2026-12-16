@@ -440,9 +440,65 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .subscribe .field { flex: 1 1 260px; margin: 0; }
 .subscribe button:disabled, .subscribe input:disabled { cursor: not-allowed; opacity: 0.72; }
 .subscribe-note { margin-top: 18px; max-width: 62ch; color: var(--on-dark-muted); font-size: 15px; line-height: 1.6; }
+
+/* ---------- ARTÍCULO: HERO, CIFRAS Y APOYOS ---------- */
+.post-article { padding-top: 77px; }
+.post-article .section { padding-top: 48px; }
+.post-hero { position: relative; margin: 0; height: min(72vh, 720px); min-height: 280px; overflow: hidden; background: var(--ink-2); }
+.post-hero img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, center); }
+.post-hero::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(180deg, rgba(14, 13, 11, 0), rgba(14, 13, 11, 0.82)); z-index: 1; pointer-events: none; }
+.post-hero figcaption { position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); width: min(1320px, 100%); padding: 64px max(24px, env(safe-area-inset-right, 0px)) 18px max(24px, env(safe-area-inset-left, 0px)); color: var(--gold); }
+.post-stats { margin: 0 0 36px; border-top: 1px solid var(--line-dark); max-width: 100%; }
+.post-stats-kicker { color: var(--gold); padding-top: 16px; }
+.post-stats dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin: 0; }
+.post-stats dl > div { min-width: 0; padding: 18px 0 16px; border-bottom: 1px solid var(--line-dark); }
+.post-stats .stat-wide { grid-column: 1 / -1; }
+.post-stats dt { color: var(--on-dark-muted); margin-bottom: 8px; line-height: 1.45; text-wrap: pretty; }
+.post-stats dd { font-size: clamp(34px, 5vw, 56px); font-weight: 300; font-stretch: 75%; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.post-stats dd.stat-long { font-size: clamp(26px, 4.2vw, 44px); }
+.post-stats dd small { font-size: max(12px, 0.42em); color: var(--gold); font-weight: 300; letter-spacing: 0; margin-left: 0.12em; }
+.post-stats dd small.pre { margin-left: 0; margin-right: 0.15em; }
+.post-stats .qual { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.stat-note { margin: 8px 0 14px; font-size: 15px; line-height: 1.5; color: var(--on-dark-muted); }
+.stat-note b { color: var(--gold); font-weight: 500; }
+.stat-compare-row, .stat-meter { margin-top: 14px; }
+.stat-compare-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 72px; gap: 12px; align-items: center; }
+.stat-compare-row > span:first-child, .stat-compare-row b, .stat-meter-top { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.stat-compare-row b { color: var(--gold); text-align: right; font-weight: 500; }
+.stat-meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; color: var(--on-dark-muted); }
+.stat-meter-top b { color: var(--gold); font-weight: 500; white-space: nowrap; }
+.stat-meter-top span { min-width: 0; }
+.stat-bar { display: block; height: 6px; background: rgba(243, 241, 236, 0.16); }
+.stat-bar i { display: block; height: 100%; width: var(--w, 100%); max-width: 100%; background: var(--gold); }
+.post-figure, .post-pair { margin: 8px 0 28px; max-width: 100%; }
+.post-figure img, .post-pair img { width: 100%; height: auto; border-radius: var(--radius); }
+.post-figure img { aspect-ratio: 16 / 10; object-fit: cover; }
+.post-figure.plan img { aspect-ratio: 1266 / 832; object-fit: contain; background: var(--paper); }
+.post-figure figcaption, .post-pair figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; color: var(--on-dark-muted); }
+.post-figure figcaption strong, .post-pair figcaption strong { color: var(--gold); font-weight: 500; }
+.post-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.post-pair figure { min-width: 0; }
+.post-pair img { aspect-ratio: 4 / 3; object-fit: cover; }
+.filter-row { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 28px; padding: 18px 0; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+.filter-row li { min-width: 0; }
+.filter-row svg { width: 36px; height: 36px; stroke: var(--gold); fill: none; stroke-width: 1.25; }
+.filter-row span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); overflow-wrap: anywhere; }
+.stage-line { margin: 4px 0 28px; }
+.stage-line-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stage-line-track i { display: block; height: 1px; background: var(--gold); position: relative; }
+.stage-line-track i::before { content: ''; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border: 1px solid var(--gold); border-radius: 50%; background: var(--ink); }
+.stage-line figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--on-dark-muted); }
+.stage-line figcaption span:last-child { text-align: right; }
 @media (max-width: 640px) {
   .blog-item { grid-template-columns: 1fr; gap: 8px; padding: 28px 0; }
   .post-body p { font-size: 17px; }
+  .post-hero { height: min(48vh, 380px); min-height: 240px; }
+  .post-article .section { padding-top: 36px; }
+  .post-stats dl, .post-pair { grid-template-columns: 1fr; }
+  .post-stats dl > div { padding-right: 0; }
+  .stat-compare-row { grid-template-columns: 46px minmax(0, 1fr) 64px; gap: 8px; }
+  .stage-line figcaption { flex-direction: column; gap: 6px; }
+  .stage-line figcaption span:last-child { text-align: left; }
 }
 </style>
 </head>
@@ -472,10 +528,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 <!-- ============================================================
      ARTÍCULO
      ============================================================ -->
-<article class="section on-dark">
+<article class="post-article">
+<figure class="post-hero" style="--pos: 42% 60%">
+  <img src="img/kbchiq-fachada.webp" srcset="img/kbchiq-fachada-960.webp 960w, img/kbchiq-fachada.webp 1920w" sizes="100vw" width="1920" height="1079" alt="Fachada del kiosco Kishi Books en Plaza Girasoles, Chiquimula, con el logotipo de la marca iluminado" fetchpriority="high" decoding="async">
+  <figcaption class="mono">Kishi Books · Plaza Girasoles, Chiquimula</figcaption>
+</figure>
+<div class="section on-dark">
   <div class="wrap post">
     <p class="mono post-kicker"><a href="blog.html">Blog</a> · <time datetime="2026-12-16">16 de diciembre de 2026</time></p>
     <h1>Más empresas, más franquicias y un espacio que tiene que vender</h1>
+    <aside class="post-stats" aria-label="Cifras citadas en el artículo">
+      <p class="mono post-stats-kicker">Cifras del artículo</p>
+      <dl>
+        <div><dt class="mono">Empresas inscritas</dt><dd>35,621</dd></div>
+        <div><dt class="mono">Más que el mismo periodo de 2025</dt><dd>+9<small> %</small></dd></div>
+        <div><dt class="mono">Marcas de franquicia activas</dt><dd><span class="qual">más de</span> 650</dd></div>
+        <div><dt class="mono">Tiendas en Metrocentro Villa Nueva</dt><dd><span class="qual">más de</span> 30</dd></div>
+        <div><dt class="mono">Portales · inversión</dt><dd><small class="pre">US$</small>85<small> millones</small></dd></div>
+        <div><dt class="mono">Conceptos comerciales nuevos, Portales</dt><dd>100</dd></div>
+      </dl>
+    </aside>
     <div class="post-body">
       <p>En el primer semestre de 2026 se inscribieron 35,621 empresas en el Registro Mercantil, 9 % más que en el mismo periodo de 2025. En franquicias hay más de 650 marcas activas, y el inversionista que predomina busca negocios que se puedan replicar.</p>
       <p>Al mismo tiempo, los centros comerciales siguen creciendo. Portales inauguró su tercera fase en noviembre de 2026, con US$85 millones de inversión y 100 conceptos comerciales nuevos. Metrocentro Villa Nueva sumó más de 30 tiendas en su fase 3. Para una marca que abre, el local deja de ser solo un lugar: es parte de cómo se presenta y de cuánto cuesta repetirla.</p>
@@ -483,7 +555,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <p>Diseñar un local, una oficina o un kiosco implica resolver la operación, la marca y el mobiliario a la vez. Cuando el negocio planea una segunda o tercera sede, conviene que el diseño se pueda adaptar sin empezar de cero.</p>
       <h2>Lo que ya está construido</h2>
       <p><a href="kishi-books.html">Kishi Books</a> trabaja con <a href="index.html">Build &amp; Create Studio</a> desde 2024 y tiene tres sedes diseñadas por el estudio: Peri Roosevelt, Naranjo Mall y Plaza Girasoles, en Chiquimula. Su fundadora, Ady Hernández, lo resume así en nuestro sitio: están «abriéndonos puertas en más centros comerciales del país. Vamos por nuestra cuarta tienda con BC Studio.»</p>
+      <figure class="post-figure">
+        <img src="img/kishi-books-escalera.webp" srcset="img/kishi-books-escalera-960.webp 960w, img/kishi-books-escalera.webp 1920w" sizes="(max-width: 760px) 100vw, 760px" width="1920" height="1442" alt="Kiosco de madera curvada de Kishi Books, Peri Roosevelt, Ciudad de Guatemala" loading="lazy" decoding="async">
+        <figcaption class="mono"><strong>Kishi Books</strong><span>Peri Roosevelt</span></figcaption>
+      </figure>
       <p>También están construidos la oficina de <a href="navante.html">Navante</a>, de 96 m², y la oficina de <a href="anker-logistics.html">Anker Logistics</a>, de 76 m², en Torres Pradera, Zona 10.</p>
+      <div class="post-pair">
+        <figure>
+          <img src="img/navante-lampara-curva.webp" srcset="img/navante-lampara-curva-960.webp 960w, img/navante-lampara-curva.webp 1920w" sizes="(max-width: 640px) 100vw, 360px" width="1920" height="1079" alt="Lámpara colgante lineal curva en el techo de la oficina de Navante" loading="lazy" decoding="async">
+          <figcaption class="mono"><strong>Navante</strong><span>96 m²</span></figcaption>
+        </figure>
+        <figure>
+          <img src="img/anker-logistics-recepcion.webp" srcset="img/anker-logistics-recepcion-960.webp 960w, img/anker-logistics-recepcion.webp 1920w" sizes="(max-width: 640px) 100vw, 360px" width="1920" height="1442" alt="Recepción de Anker Logistics con muro de listones de madera y logotipo" loading="lazy" decoding="async">
+          <figcaption class="mono"><strong>Anker Logistics</strong><span>76 m²</span></figcaption>
+        </figure>
+      </div>
       <h2>De la idea del local a un espacio listo para abrir</h2>
       <p>Diseñamos oficinas, clínicas, comercios, restaurantes y mobiliario como kioscos y exhibición. Si estás abriendo tu primer punto o preparando el siguiente, la conversación empieza por el espacio, el uso y el presupuesto.</p>
       <p><strong>Agenda una llamada.</strong> Cuéntanos qué negocio quieres abrir o replicar. <a href="https://calendar.app.google/bmpsEQCsqqF3ZQgA9" target="_blank" rel="noopener">Agenda aquí</a> o escríbenos por WhatsApp al <a href="https://wa.me/50254131753" target="_blank" rel="noopener">+502 5413 1753</a>.</p>
@@ -498,6 +584,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       </ul>
     </aside>
   </div>
+</div>
 </article>
 </main>
 
